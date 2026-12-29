@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="base" content="../">
+<title>Contacto · Transportes A.J. LTDA.</title>
+<meta name="description" content="Pide una cotización de flete a Transportes A.J. LTDA.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" type="image/png" href="../assets/emblema-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem('aj-tema');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="brand" href="../"><img class="only-light" src="../assets/emblema-color.png" alt=""><img class="only-dark" src="../assets/emblema-blanco.png" alt=""><span>Transportes A.J.</span></a>
+<nav aria-label="Principal"><a href="../servicios/">Servicios</a><a href="../marca/">Marca</a><a href="../contacto/" aria-current="page">Contacto</a><button class="tbtn" id="tema" type="button" aria-label="Cambiar tema"></button></nav>
+</div></div>
+
+<header class="page-head"><div class="wrap"><div class="eyebrow">Contacto</div><h1>Pide tu cotización</h1><p>Completa lo que sepas de la carga y te respondemos con disponibilidad y precio.</p></div></header>
+<main class="wrap">
+<section class="s" style="padding-top:40px">
+<div class="grid g2" style="align-items:start">
+<div class="card"><form class="q" id="cotiza">
+<div class="row"><div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div><div><label for="empresa">Empresa (opcional)</label><input id="empresa" name="empresa" autocomplete="organization"></div></div>
+<div><label for="contacto">Teléfono o correo</label><input id="contacto" name="contacto" required autocomplete="email"></div>
+<div class="row"><div><label for="carga">Tipo de carga</label><select id="carga" name="carga" required><option>Trigo</option><option>Maíz</option><option>Uva</option><option>Carga general</option><option>Otra</option></select></div><div><label for="cantidad">Cantidad aproximada</label><input id="cantidad" name="cantidad" placeholder="Ej: 28 toneladas"></div></div>
+<div class="row"><div><label for="origen">Origen</label><input id="origen" name="origen" required></div><div><label for="destino">Destino</label><input id="destino" name="destino" required></div></div>
+<div><label for="fecha">Fecha deseada</label><input id="fecha" name="fecha" type="date"></div>
+<div><label for="comentario">Comentario</label><textarea id="comentario" name="comentario"></textarea></div>
+<button class="btn" type="submit">Enviar solicitud</button>
+<div class="out" id="salida"><p id="salidaMsg" style="font-weight:600;color:var(--head)"></p><pre id="salidaTxt"></pre><button class="btn ghost sm" id="copiar" type="button">Copiar texto</button></div>
+</form></div>
+<div class="card flat"><h3>Datos de contacto</h3><div id="contactos"></div><p style="margin-top:14px;font-size:15px;color:var(--muted)">También puedes usar el botón «Charlar» abajo a la derecha.</p></div>
+</div>
+</section>
+</main>
+
+<footer class="f"><div class="wrap">
+<div><b style="color:var(--head)">Transportes A.J. LTDA.</b><br>Carga general y agrícola<div class="acc"><a data-bitacora href="#" rel="noopener">Acceso trabajadores · Bitácora de viajes</a></div></div>
+<div><a href="../servicios/">Servicios</a> · <a href="../marca/">Marca</a> · <a href="../contacto/">Contacto</a></div>
+</div></footer>
+<button class="chatfab" id="chatfab" type="button" aria-expanded="false" aria-controls="chatbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><span>Charlar</span></button>
+<div class="chatbox" id="chatbox" role="dialog" aria-label="Charlar con Transportes A.J."><header><img src="../assets/emblema-blanco.png" alt=""><b>Transportes A.J.</b></header><div class="msg"><p>Hola. ¿En qué te podemos ayudar?</p></div><div class="opts"></div></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
