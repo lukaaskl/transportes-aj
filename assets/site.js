@@ -119,3 +119,14 @@ var BITACORA_URL = "https://lukaaskl.github.io/Bitacora-de-Viajes/";
     });
   });
 })();
+
+/* ---------- animaciones al hacer scroll ---------- */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  var els = document.querySelectorAll(".card,.s>h2,.s>.eyebrow,.cal,.faq details,.t");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  els.forEach(function (el, i) { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+})();

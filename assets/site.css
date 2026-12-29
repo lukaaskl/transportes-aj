@@ -140,3 +140,45 @@ footer.f .acc{margin-top:8px;font-size:14px}
 .chatbox .opts a{display:block;text-align:center;padding:11px;border-radius:12px;border:1.5px solid var(--line);color:var(--head);font-weight:600;text-decoration:none;font-size:15px}
 .chatbox .opts a:hover{border-color:var(--dorado)}
 @media (max-width:520px){.chatfab span{display:none}.chatfab{padding:14px}.bar nav a{padding:8px 8px}.brand span{display:none}}
+
+/* ---- movimiento y extras ---- */
+.footer .sub,.f .sub{padding-top:14px;margin-top:14px;border-top:1px solid var(--line);font-size:13px}
+.f .sub a{color:var(--muted)}
+.road{position:relative;height:56px;margin-top:40px;overflow:hidden}
+.road i{position:absolute;left:0;right:0;bottom:8px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 28px,transparent 28px 56px);animation:dash 1.2s linear infinite}
+.road .tr{position:absolute;bottom:12px;left:0;width:120px;color:#E6ECF6;animation:drive 14s linear infinite}
+.truck{width:120px;height:50px;display:block;animation:bump .5s ease-in-out infinite}
+.truck .w circle{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes dash{to{background-position:-56px 0}}
+@keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes bump{50%{transform:translateY(-1.5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .em{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.hero .wrap>div>*{animation:rise .7s both}
+.hero .wrap>div>*:nth-child(2){animation-delay:.08s}.hero .wrap>div>*:nth-child(3){animation-delay:.16s}.hero .wrap>div>*:nth-child(4){animation-delay:.24s}.hero .wrap>div>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.marq{overflow:hidden;background:var(--dorado);color:#14233B;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:15px;padding:10px 0}
+.mt{display:flex;gap:36px;width:max-content;animation:marq 28s linear infinite}
+.mt span::after{content:"◆";margin-left:36px;opacity:.5}
+@keyframes marq{to{transform:translateX(-50%)}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px)}
+.ic{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--dorado) 22%,transparent);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--head);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.cr{display:flex;align-items:center;gap:14px;margin-bottom:12px}.cr b{width:60px;flex:none;color:var(--head)}
+.bar2{position:relative;flex:1;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar2 i{position:absolute;top:0;bottom:0;background:var(--dorado);border-radius:8px;transform-origin:left;transform:scaleX(0);transition:transform 1s ease .2s}
+.in .bar2 i,.cal.in .bar2 i{transform:scaleX(1)}
+.cm{display:flex;margin-left:74px;font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted)}.cm span{flex:1;text-align:center}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600;color:var(--head);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+.band .btn{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,180,41,.18)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.bar2 i{transform:none}}
