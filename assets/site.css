@@ -182,3 +182,6 @@ footer.f .acc{margin-top:8px;font-size:14px}
 .band .btn{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,180,41,.18)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.bar2 i{transform:none}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;transition:transform .3s}.gal img:hover{transform:scale(1.03)}
+.f .acc a{font-size:14px}

@@ -130,3 +130,12 @@ var BITACORA_URL = "https://lukaaskl.github.io/Bitacora-de-Viajes/";
   }, { threshold: .12 });
   els.forEach(function (el, i) { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
 })();
+
+/* ---------- galería: agrega nombres de archivo de assets/galeria/ ---------- */
+var GALERIA = [];  /* ej: ["camion1.jpg","carga2.jpg"] */
+(function () {
+  var s = document.getElementById("galeria"), g = document.getElementById("galGrid");
+  if (!s || !g || !GALERIA.length) return;
+  GALERIA.forEach(function (f) { var i = document.createElement("img"); i.src = base + "assets/galeria/" + f; i.alt = "Transportes A.J."; i.loading = "lazy"; g.appendChild(i); });
+  s.hidden = false;
+})();
