@@ -20,9 +20,9 @@
 <a class="brand" href="../"><img class="only-light" src="../assets/emblema-color.png" alt=""><img class="only-dark" src="../assets/emblema-blanco.png" alt=""><span>Transportes A.J.</span></a>
 <nav aria-label="Principal"><a href="../servicios/">Servicios</a><a href="../contacto/">Contacto</a><button class="tbtn" id="tema" type="button" aria-label="Cambiar tema"></button></nav>
 </div></div>
-<header class="page-head"><div class="wrap"><div class="eyebrow">Portal</div><h1>Acceso privado</h1><p>Solo para personas autorizadas por Transportes A.J.</p></div></header>
-<main class="wrap"><section class="s" style="padding-top:36px">
+<main class="wrap"><section class="s" style="padding-top:28px">
 <div id="pLogin" class="card" style="max-width:440px;margin:0 auto">
+<div class="eyebrow">Portal</div><h2 style="margin:0 0 6px">Acceso privado</h2><p style="color:var(--muted);margin-top:0">Solo para personas autorizadas por Transportes A.J.</p>
 <form class="q" id="pForm">
 <div><label for="pMail">Correo</label><input id="pMail" type="email" required autocomplete="email"></div>
 <div><label for="pPass">Contraseña</label><input id="pPass" type="password" required autocomplete="current-password"></div>
@@ -30,53 +30,138 @@
 <p id="pMsg" role="status" style="margin:0;font-weight:600;color:var(--head)"></p>
 <p style="margin:0;font-size:14px"><a href="#" id="pReset">Olvidé mi contraseña</a> · <a data-bitacora href="#">Crear cuenta en la Bitácora</a></p>
 </form></div>
-<div id="pHome" hidden>
-<p class="lead" id="pHola"></p>
-<div class="grid g2" style="margin-top:18px">
-<a class="card" data-bitacora href="#" style="text-decoration:none"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div><h3>Bitácora de viajes</h3><p>Registro de viajes, guías, gastos y reportes.</p></a>
-<a class="card" href="#" id="pMarca" style="text-decoration:none" hidden><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Identidad de marca</h3><p>Logos, colores, tipografías y reglas de uso.</p></a>
+
+<div id="pApp" hidden class="pl">
+<aside class="pn" id="pNav"></aside>
+<div class="pc" id="pMain"></div>
 </div>
-<div id="pAdmin" class="card flat" style="margin-top:18px" hidden><h3>Administración</h3><p id="pManualEst" style="color:var(--muted)"></p><label class="btn ghost sm" style="cursor:pointer">Subir manual de marca (.html)<input id="pFile" type="file" accept=".html,text/html" hidden></label></div>
-<p style="margin-top:22px"><button class="btn ghost sm" id="pOut" type="button">Cerrar sesión</button></p>
-</div>
-<div id="pManual" hidden><p><button class="btn ghost sm" id="pBack" type="button">← Volver al portal</button></p><iframe id="pFrame" title="Manual de identidad visual" sandbox="allow-scripts" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe></div>
 </section></main>
 <script type="module">
 const cfg={apiKey:"AIzaSyD1rV7jmPw2pZd4bkj1CfkKUijARYT76IA",authDomain:"bitacora-viajes1.firebaseapp.com",projectId:"bitacora-viajes1",appId:"1:565233470839:web:078f545acc5acf17062572"};
-const ADMIN="lucas.elgueta.espinoza@gmail.com";
-const G="https://www.gstatic.com/firebasejs/11.10.0/";
+const ADMIN="lucas.elgueta.espinoza@gmail.com",G="https://www.gstatic.com/firebasejs/11.10.0/";
 const A=await import(G+"firebase-auth.js"),F=await import(G+"firebase-firestore.js"),I=await import(G+"firebase-app.js");
 const app=I.initializeApp(cfg,"portal"),auth=A.getAuth(app),db=F.getFirestore(app);
-const $=s=>document.querySelector(s),say=t=>$("#pMsg").textContent=t||"";
-const show=v=>{for(const id of["pLogin","pHome","pManual"])$("#"+id).hidden=id!==v};
-$("#pForm").addEventListener("submit",async e=>{e.preventDefault();say("Entrando…");
- try{await A.signInWithEmailAndPassword(auth,$("#pMail").value.trim(),$("#pPass").value)}
- catch(x){say("Correo o contraseña incorrectos.")}});
-$("#pReset").addEventListener("click",async e=>{e.preventDefault();const m=$("#pMail").value.trim();if(!m)return say("Escribe tu correo arriba y vuelve a tocar.");
- try{await A.sendPasswordResetEmail(auth,m);say("Te enviamos un correo para cambiar la contraseña.")}catch(x){say("No se pudo enviar el correo.")}});
-$("#pOut").addEventListener("click",()=>A.signOut(auth));
-$("#pBack").addEventListener("click",()=>show("pHome"));
-let admin=false,mail="";
-async function manualDoc(){try{const s=await F.getDoc(F.doc(db,"privado","manual"));return s.exists()?s.data():null}catch(e){return null}}
+const $=s=>document.querySelector(s);
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v)}for(const c of k.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e};
+const say=t=>$("#pMsg").textContent=t||"";
+const BIT=(window.BITACORA_URL||"https://lukaaskl.github.io/Bitacora-de-Viajes/");
+const ic=d=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.innerHTML=d;return s};
+const ICON={res:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',cot:'<path d="M4 5h16v12H8l-4 4z"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',mar:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',bit:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',per:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>'};
+let admin=false,mail="",user=null,site={},manual=null,cur="res";
+const fmt=n=>new Intl.NumberFormat("es-CL").format(Math.round(n||0));
+const money=n=>"$"+fmt(n);
+
+/* ---------- login ---------- */
+$("#pForm").addEventListener("submit",async e=>{e.preventDefault();say("Entrando…");try{await A.signInWithEmailAndPassword(auth,$("#pMail").value.trim(),$("#pPass").value)}catch(x){say("Correo o contraseña incorrectos.")}});
+$("#pReset").addEventListener("click",async e=>{e.preventDefault();const m=$("#pMail").value.trim();if(!m)return say("Escribe tu correo arriba y vuelve a tocar.");try{await A.sendPasswordResetEmail(auth,m);say("Te enviamos un correo para cambiar la contraseña.")}catch(x){say("No se pudo enviar el correo.")}});
 A.onAuthStateChanged(auth,async u=>{
- if(!u){show("pLogin");return}
- mail=(u.email||"").toLowerCase();
+ if(!u){$("#pLogin").hidden=false;$("#pApp").hidden=true;return}
+ mail=(u.email||"").toLowerCase();user=u;
  if(!u.emailVerified){say("Verifica tu correo (revisa tu bandeja) y vuelve a entrar.");await A.signOut(auth);return}
  admin=mail===ADMIN;let ok=admin;
  if(!ok){try{const s=await F.getDoc(F.doc(db,"acceso",mail));ok=s.exists()&&s.data().activo!==false}catch(e){}}
  if(!ok){say("Tu cuenta aún no tiene acceso. Pídelo al administrador.");await A.signOut(auth);return}
- say("");$("#pHola").textContent="Hola, "+(u.displayName||mail)+".";
- const m=await manualDoc();
- $("#pMarca").hidden=!m;
- $("#pAdmin").hidden=!admin;
- $("#pManualEst").textContent=m?"Manual de marca cargado.":"Aún no hay manual cargado.";
- $("#pMarca").onclick=e=>{e.preventDefault();$("#pFrame").srcdoc=m.html;show("pManual")};
- show("pHome");
+ say("");
+ try{const s=await F.getDoc(F.doc(db,"sitio","config"));site=s.exists()?JSON.parse(s.data().json||"{}"):{}}catch(e){site={}}
+ try{const s=await F.getDoc(F.doc(db,"privado","manual"));manual=s.exists()?s.data():null}catch(e){manual=null}
+ $("#pLogin").hidden=true;$("#pApp").hidden=false;cur=admin?"res":"bit";draw();
 });
-$("#pFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
- const t=await f.text();if(t.length>950000){$("#pManualEst").textContent="El archivo es muy grande (máx. ~900 KB).";return}
- try{await F.setDoc(F.doc(db,"privado","manual"),{html:t,actualizado:Date.now()});$("#pManualEst").textContent="Manual cargado. Recarga para verlo.";}
- catch(x){$("#pManualEst").textContent="No se pudo subir. ¿Publicaste las reglas nuevas?"}});
+
+/* ---------- estructura ---------- */
+const MENU=[["res","Resumen","res",1],["cot","Cotizaciones","cot",1],["web","Sitio web","web",1],["mar","Marca","mar",0],["per","Personas y accesos","per",1],["bit","Bitácora de viajes","bit",0]];
+function draw(){
+ const nav=$("#pNav");nav.replaceChildren(h("div",{class:"pu"},h("b",{},user.displayName||mail),h("span",{},admin?"Administrador":"Equipo")));
+ MENU.filter(m=>admin||!m[3]).forEach(([id,t,i])=>{
+  if(id==="mar"&&!admin&&!manual)return;
+  nav.append(h("button",{class:"pi"+(cur===id?" on":""),type:"button",onclick:()=>{cur=id;draw()}},ic(ICON[i]),h("span",{},t)));
+ });
+ nav.append(h("button",{class:"pi out",type:"button",onclick:()=>A.signOut(auth)},"Cerrar sesión"));
+ const m=$("#pMain");m.replaceChildren();({res:vRes,cot:vCot,web:vWeb,mar:vMar,per:vPer,bit:vBit})[cur](m);
+}
+const title=(t,s)=>h("div",{class:"pt"},h("h2",{},t),s?h("p",{},s):null);
+
+/* ---------- Resumen ---------- */
+async function vRes(m){
+ m.append(title("Resumen","Datos de la Bitácora y del sitio web."));
+ const box=h("div",{class:"pk"},h("p",{},"Cargando…"));m.append(box);
+ let trips=[],gastos=[],cots=[];
+ try{const ts=await F.getDocs(F.collection(db,"trips"));
+  await Promise.all(ts.docs.map(async d=>{const s=await F.getDocs(F.query(F.collection(db,"trips",d.id,"items"),F.orderBy("createdAt","desc"),F.limit(500)));s.forEach(x=>{const v=x.data();(v.tipo==="gasto"?gastos:trips).push(v)})}))}catch(e){box.replaceChildren(h("p",{},"No se pudieron leer los viajes ("+(e.code||"error")+")."));return}
+ try{const s=await F.getDocs(F.query(F.collection(db,"cotizaciones"),F.where("estado","==","nuevo")));cots=s.docs}catch(e){}
+ const mes=new Date().toISOString().slice(0,7),inM=x=>(x.fecha||"").slice(0,7)===mes;
+ const tm=trips.filter(inM),kg=a=>a.reduce((s,t)=>s+(+t.pesoKg||0),0);
+ const cobrar=trips.filter(t=>t.flete&&!t.pagado).reduce((s,t)=>s+t.flete,0);
+ const gm=gastos.filter(inM).reduce((s,g)=>s+(+g.monto||0),0),fm=tm.reduce((s,t)=>s+(+t.flete||0),0);
+ const K=(l,v,s)=>h("div",{class:"kp"},h("small",{},l),h("b",{},v),s?h("span",{},s):null);
+ box.replaceChildren(K("Viajes del mes",fmt(tm.length),fmt(trips.length)+" en total"),K("Toneladas del mes",fmt(kg(tm)/1000),"movidas"),K("Fletes del mes",money(fm),"gastos "+money(gm)),K("Por cobrar",money(cobrar),"fletes sin pagar"),K("Cotizaciones nuevas",fmt(cots.length),"sin responder"));
+ // últimos 6 meses
+ const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(d.toISOString().slice(0,7))}
+ const val=ms.map(k=>trips.filter(t=>(t.fecha||"").slice(0,7)===k).length),mx=Math.max(1,...val);
+ const NM=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+ m.append(h("div",{class:"card"},h("h3",{},"Viajes por mes"),h("div",{class:"ch"},ms.map((k,i)=>h("div",{class:"cb"},h("span",{},val[i]),h("i",{style:`height:${val[i]/mx*100}%`}),h("em",{},NM[+k.slice(5)-1]))))));
+ const top=(arr,f,n=5)=>{const c={};arr.forEach(t=>{const k=f(t);if(k)c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n)};
+ const lst=(t,rows)=>h("div",{class:"card"},h("h3",{},t),rows.length?h("ul",{class:"tl"},rows.map(([k,v])=>h("li",{},h("span",{},k),h("b",{},v)))):h("p",{style:"color:var(--muted)"},"Sin datos."));
+ m.append(h("div",{class:"grid g3",style:"margin-top:18px"},lst("Productos",top(trips,t=>t.producto)),lst("Conductores",top(trips,t=>t.conductor)),lst("Destinos",top(trips,t=>t.destino))));
+}
+
+/* ---------- Cotizaciones ---------- */
+async function vCot(m){
+ m.append(title("Cotizaciones","Solicitudes enviadas desde el formulario del sitio."));
+ const box=h("div",{});m.append(box);
+ let s;try{s=await F.getDocs(F.query(F.collection(db,"cotizaciones"),F.orderBy("creado","desc"),F.limit(100)))}catch(e){box.append(h("p",{},"No se pudieron leer ("+(e.code||"error")+"). ¿Publicaste las reglas nuevas?"));return}
+ if(s.empty){box.append(h("div",{class:"card flat"},h("p",{},"Aún no llegan cotizaciones.")));return}
+ s.docs.forEach(d=>{const v=d.data(),row=h("div",{class:"card cq"+(v.estado==="nuevo"?" nw":"")});
+  const f=(l,x)=>x?h("div",{},h("small",{},l),h("span",{},x)):null;
+  row.append(h("div",{class:"cqh"},h("b",{},v.nombre||"—"),h("span",{class:"pill"},v.estado||"nuevo"),h("small",{},v.creado?new Date(v.creado).toLocaleString("es-CL"):"")),
+   h("div",{class:"cqg"},f("Contacto",v.contacto),f("Empresa",v.empresa),f("Carga",v.carga+(v.cantidad?" · "+v.cantidad:"")),f("Ruta",(v.origen||"")+" → "+(v.destino||"")),f("Fecha",v.fecha),f("Comentario",v.comentario)),
+   h("div",{class:"cqa"},
+    h("button",{class:"btn ghost sm",type:"button",onclick:async()=>{await F.updateDoc(d.ref,{estado:v.estado==="nuevo"?"contestada":"nuevo"});draw()}},v.estado==="nuevo"?"Marcar contestada":"Marcar nueva"),
+    h("button",{class:"btn ghost sm",type:"button",onclick:async()=>{if(confirm("¿Eliminar esta cotización?")){await F.deleteDoc(d.ref);draw()}}},"Eliminar")));
+  box.append(row)});
+}
+
+/* ---------- Sitio web ---------- */
+async function vWeb(m){
+ m.append(title("Sitio web","Lo que guardes aquí se refleja en la página pública."));
+ const c=site.contacto=site.contacto||{};const inp=(l,get,set,o={})=>{const i=h(o.area?"textarea":"input",{id:"w"+l,placeholder:o.ph||""});i.value=get()||"";i.addEventListener("input",()=>set(i.value));return h("div",{},h("label",{for:"w"+l},l),i)};
+ const st=h("p",{style:"font-weight:600;color:var(--head);margin:0"});
+ const save=async()=>{try{await F.setDoc(F.doc(db,"sitio","config"),{json:JSON.stringify(site)});st.textContent="Guardado ✓ (se ve en el sitio al recargar)"}catch(e){st.textContent="No se pudo guardar ("+(e.code||"error")+")"}};
+ m.append(h("div",{class:"card"},h("h3",{},"Datos de contacto"),h("div",{class:"q"},
+  h("div",{class:"row"},inp("WhatsApp",()=>c.whatsapp,v=>c.whatsapp=v.replace(/\D/g,""),{ph:"56912345678"}),inp("Teléfono",()=>c.telefono,v=>c.telefono=v)),
+  h("div",{class:"row"},inp("Correo",()=>c.email,v=>c.email=v),inp("Horario",()=>c.horario,v=>c.horario=v)),
+  inp("Dirección",()=>c.direccion,v=>c.direccion=v))));
+ site.portada=site.portada||{};site.nosotros=site.nosotros||{};
+ m.append(h("div",{class:"card",style:"margin-top:18px"},h("h3",{},"Textos"),h("div",{class:"q"},
+  inp("Frase de portada",()=>site.portada.lead,v=>site.portada.lead=v,{area:1,ph:"Si lo dejas vacío se usa el texto original"}),
+  inp("Título «Sobre nosotros»",()=>site.nosotros.titulo,v=>site.nosotros.titulo=v),
+  inp("Texto «Sobre nosotros»",()=>site.nosotros.texto,v=>site.nosotros.texto=v,{area:1,ph:"Si lo dejas vacío, la sección no se muestra"}))));
+ // FAQ
+ site.faq=site.faq||[];const fb=h("div",{class:"card",style:"margin-top:18px"},h("h3",{},"Preguntas frecuentes"),h("p",{style:"color:var(--muted);margin-top:0"},"Si no agregas ninguna, se usan las originales."));
+ const dfq=()=>{fb.querySelectorAll(".fq").forEach(x=>x.remove());site.faq.forEach((f,i)=>{const q=h("input",{placeholder:"Pregunta"}),a=h("textarea",{placeholder:"Respuesta"});q.value=f.q||"";a.value=f.a||"";q.oninput=()=>f.q=q.value;a.oninput=()=>f.a=a.value;fb.insertBefore(h("div",{class:"fq q"},q,a,h("button",{class:"btn ghost sm",type:"button",onclick:()=>{site.faq.splice(i,1);dfq()}},"Quitar")),add)})};
+ const add=h("button",{class:"btn ghost sm",type:"button",onclick:()=>{site.faq.push({q:"",a:""});dfq()}},"+ Agregar pregunta");fb.append(add);dfq();m.append(fb);
+ m.append(h("div",{style:"margin:18px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap"},h("button",{class:"btn",type:"button",onclick:save},"Guardar cambios"),st));
+ // Galería
+ const gb=h("div",{class:"card"},h("h3",{},"Galería de fotos"),h("p",{style:"color:var(--muted);margin-top:0"},"Se muestran en la página de inicio. Las fotos se reducen automáticamente."));
+ const gg=h("div",{class:"gal"});
+ const loadG=async()=>{gg.replaceChildren();const s=await F.getDocs(F.query(F.collection(db,"galeria"),F.orderBy("orden","desc")));s.forEach(d=>gg.append(h("div",{class:"gi"},h("img",{src:d.data().src,alt:""}),h("button",{type:"button",onclick:async()=>{if(confirm("¿Quitar foto?")){await F.deleteDoc(d.ref);loadG()}}},"×"))))};
+ const fi=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
+ fi.onchange=async()=>{for(const f of fi.files){const bm=await createImageBitmap(f),k=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=bm.width*k;c.height=bm.height*k;c.getContext("2d").drawImage(bm,0,0,c.width,c.height);await F.addDoc(F.collection(db,"galeria"),{src:c.toDataURL("image/jpeg",.8),orden:Date.now()})}fi.value="";loadG()};
+ gb.append(h("label",{class:"btn ghost sm",style:"cursor:pointer"},"+ Subir fotos",fi),gg);m.append(gb);loadG().catch(()=>{});
+}
+
+/* ---------- Marca ---------- */
+function vMar(m){
+ m.append(title("Identidad de marca","Manual visible solo dentro del portal."));
+ if(manual){const fr=h("iframe",{title:"Manual",sandbox:"allow-scripts",class:"mf"});fr.srcdoc=manual.html;m.append(fr)}else m.append(h("div",{class:"card flat"},h("p",{},"Aún no hay manual cargado.")));
+ if(admin){const st=h("p",{style:"color:var(--muted)"});const fi=h("input",{type:"file",accept:".html,text/html",hidden:true});
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const t=await f.text();if(t.length>950000){st.textContent="Archivo muy grande (máx. ~900 KB).";return}
+   try{await F.setDoc(F.doc(db,"privado","manual"),{html:t,actualizado:Date.now()});manual={html:t};st.textContent="Manual actualizado ✓";draw()}catch(e){st.textContent="No se pudo subir ("+(e.code||"error")+")"}};
+  m.append(h("div",{class:"card flat",style:"margin-top:16px"},h("label",{class:"btn ghost sm",style:"cursor:pointer"},"Subir / reemplazar manual (.html)",fi),st))}
+}
+
+/* ---------- Personas y Bitácora ---------- */
+function vPer(m){m.append(title("Personas y accesos","Solicitudes de registro, permisos y roles se gestionan en la Bitácora."),h("div",{class:"card"},h("p",{},"Aprueba solicitudes, activa o desactiva personas y define qué puede hacer cada una."),h("a",{class:"btn",href:BIT},"Abrir la Bitácora")))}
+function vBit(m){m.append(title("Bitácora de viajes","Registro de viajes, guías, gastos y reportes."),h("div",{class:"card"},h("p",{},"Se abre en su propia pantalla. Tu sesión se mantiene."),h("a",{class:"btn",href:BIT},"Abrir la Bitácora")))}
 </script>
 
 <footer class="f"><div class="wrap">

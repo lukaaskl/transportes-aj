@@ -11,7 +11,7 @@ var CONTACT = {
 var BITACORA_URL = "https://lukaaskl.github.io/Bitacora-de-Viajes/";
 /* ===================================================================== */
 
-(function () {
+function ajMain() {
   var root = document.documentElement;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -98,9 +98,17 @@ var BITACORA_URL = "https://lukaaskl.github.io/Bitacora-de-Viajes/";
         "Origen: " + v("origen"), "Destino: " + v("destino"), "Fecha deseada: " + (v("fecha") || "—")];
       if (v("comentario")) lines.push("Comentario: " + v("comentario"));
       var text = lines.join("\n"), out = document.getElementById("salida"), msg = document.getElementById("salidaMsg");
-      if (CONTACT.whatsapp) { window.open(wa(text), "_blank", "noopener"); msg.textContent = "Se abrió WhatsApp con tu solicitud lista para enviar."; }
-      else if (CONTACT.email) { location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Cotización de flete") + "&body=" + encodeURIComponent(text); msg.textContent = "Se abrió tu correo con la solicitud lista para enviar."; }
-      else { msg.textContent = "Todavía no hay un canal de recepción configurado. Copia el texto y envíalo por tu medio habitual."; }
+      var btn = form.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
+      var fb = function () {
+        if (CONTACT.whatsapp) { window.open(wa(text), "_blank", "noopener"); msg.textContent = "Se abrió WhatsApp con tu solicitud lista para enviar."; }
+        else if (CONTACT.email) { location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Cotización de flete") + "&body=" + encodeURIComponent(text); msg.textContent = "Se abrió tu correo con la solicitud lista para enviar."; }
+        else msg.textContent = "No pudimos enviar la solicitud automáticamente. Copia el texto y envíalo por tu medio habitual.";
+      };
+      var S = function (n, max) { return { stringValue: v(n).slice(0, max) }; };
+      var body = { fields: { nombre: S("nombre", 100), empresa: S("empresa", 100), contacto: S("contacto", 120), carga: S("carga", 40), cantidad: S("cantidad", 60), origen: S("origen", 120), destino: S("destino", 120), fecha: S("fecha", 20), comentario: S("comentario", 1000), estado: { stringValue: "nuevo" }, creado: { integerValue: String(Date.now()) } } };
+      fetch(FS + "/cotizaciones?key=" + FKEY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { if (!r.ok) throw 0; msg.textContent = "¡Listo! Recibimos tu solicitud y te responderemos a la brevedad."; form.reset(); })
+        .catch(fb).then(function () { if (btn) btn.disabled = false; });
       document.getElementById("salidaTxt").textContent = text;
       out.style.display = "block"; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -118,10 +126,10 @@ var BITACORA_URL = "https://lukaaskl.github.io/Bitacora-de-Viajes/";
       (navigator.clipboard ? navigator.clipboard.writeText(h) : Promise.reject()).then(function () { b.textContent = "Copiado ✓"; setTimeout(function () { b.textContent = o; }, 1400); }, function () { b.textContent = h; });
     });
   });
-})();
+}
 
 /* ---------- animaciones al hacer scroll ---------- */
-(function () {
+function ajReveal() {
   if (!("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("js");
   var els = document.querySelectorAll(".card,.s>h2,.s>.eyebrow,.cal,.faq details,.t");
@@ -129,13 +137,35 @@ var BITACORA_URL = "https://lukaaskl.github.io/Bitacora-de-Viajes/";
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: .12 });
   els.forEach(function (el, i) { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
-})();
+}
 
-/* ---------- galería: agrega nombres de archivo de assets/galeria/ ---------- */
-var GALERIA = [];  /* ej: ["camion1.jpg","carga2.jpg"] */
-(function () {
+
+/* ---------- datos editables desde el Portal (Firestore, lectura pública) ---------- */
+var FKEY = "AIzaSyD1rV7jmPw2pZd4bkj1CfkKUijARYT76IA", FS = "https://firestore.googleapis.com/v1/projects/bitacora-viajes1/databases/(default)/documents";
+function ajApply(cfg, gal) {
+  var c = cfg.contacto || {}; ["whatsapp", "email", "telefono", "direccion", "horario"].forEach(function (k) { if (c[k]) CONTACT[k] = c[k]; });
+  document.addEventListener("DOMContentLoaded", function () {});
+  window.__aj = { cfg: cfg, gal: gal };
+}
+function ajDom() {
+  var a = window.__aj || { cfg: {}, gal: [] }, cfg = a.cfg;
+  var lead = document.getElementById("heroLead"); if (lead && cfg.portada && cfg.portada.lead) lead.textContent = cfg.portada.lead;
+  var n = document.getElementById("nosotros");
+  if (n && cfg.nosotros && cfg.nosotros.texto) { n.querySelector("h2").textContent = cfg.nosotros.titulo || "Sobre nosotros"; n.querySelector("p").textContent = cfg.nosotros.texto; n.hidden = false; }
+  var fq = document.querySelector(".faq");
+  if (fq && cfg.faq && cfg.faq.length) { fq.textContent = ""; cfg.faq.forEach(function (f) { if (!f.q) return; var d = document.createElement("details"), s = document.createElement("summary"), p = document.createElement("p"); s.textContent = f.q; p.textContent = f.a || ""; d.appendChild(s); d.appendChild(p); fq.appendChild(d); }); }
   var s = document.getElementById("galeria"), g = document.getElementById("galGrid");
-  if (!s || !g || !GALERIA.length) return;
-  GALERIA.forEach(function (f) { var i = document.createElement("img"); i.src = base + "assets/galeria/" + f; i.alt = "Transportes A.J."; i.loading = "lazy"; g.appendChild(i); });
-  s.hidden = false;
-})();
+  if (s && g && a.gal.length) { a.gal.forEach(function (src) { var i = document.createElement("img"); i.src = src; i.alt = "Transportes A.J."; i.loading = "lazy"; g.appendChild(i); }); s.hidden = false; }
+}
+function ajGet(p) { return fetch(FS + p).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+Promise.race([
+  Promise.all([ajGet("/sitio/config?key=" + FKEY), document.getElementById("galeria") ? ajGet("/galeria?pageSize=12&orderBy=orden%20desc&key=" + FKEY) : Promise.resolve({})]),
+  new Promise(function (r) { setTimeout(function () { r(null); }, 1500); })
+]).then(function (res) {
+  var cfg = {}, gal = [];
+  if (res) {
+    try { cfg = JSON.parse(res[0].fields.json.stringValue); } catch (e) {}
+    try { gal = (res[1].documents || []).map(function (d) { return d.fields.src.stringValue; }); } catch (e) {}
+  }
+  ajApply(cfg, gal); ajMain(); ajDom(); ajReveal();
+});
